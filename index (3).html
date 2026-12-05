@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uday Maduri | AI Engineer</title>
+<meta name="description" content="Uday Maduri, M.Sc. student in Industrial Artificial Intelligence. Agentic AI, RAG and data engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0e1b3d;
+    --blue: #2f6bff;
+    --teal: #12b5a6;
+    --amber: #ffb020;
+    --coral: #ff6b6b;
+    --bg: #f3f6fc;
+    --panel: #ffffff;
+    --text: #1b2540;
+    --muted: #5a6683;
+    --line: #dde5f3;
+    --display: "Sora", "Segoe UI", system-ui, sans-serif;
+    --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  a { color: var(--blue); }
+  a:focus-visible, .btn:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0; }
+  p { margin: 0 0 12px; }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(900px 400px at 85% 0%, rgba(18,181,166,.35), transparent 60%),
+      radial-gradient(700px 400px at 0% 100%, rgba(47,107,255,.45), transparent 60%),
+      var(--navy);
+    color: #fff;
+  }
+  .hero-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 72px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -0.02em; }
+  .role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--amber);
+    margin: 10px 0 18px;
+  }
+  .lead { color: #d5defa; max-width: 52ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 28px; }
+  .btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--amber); color: var(--navy); }
+  .btn-ghost { border-color: rgba(255,255,255,.45); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .facts li {
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    font-size: .95rem;
+  }
+  .facts strong { color: var(--amber); }
+
+  .hero-side { justify-self: center; width: 100%; max-width: 320px; }
+  .photo-wrap { position: relative; width: 100%; }
+  .hero-badges {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 36px;
+    padding: 12px 14px;
+    background: #fff;
+    border-radius: 16px;
+  }
+  .hero-badges .badge-link { width: 30%; }
+  .hero-badges img { width: 100%; height: auto; display: block; }
+  .photo-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    border-radius: 28px;
+  }
+  .photo-wrap::after {
+    content: "";
+    position: absolute;
+    width: 88px; height: 88px;
+    left: -22px; top: -22px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: .9;
+  }
+  .photo-wrap img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 28px;
+    border: 4px solid #fff;
+  }
+
+  /* Layout */
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 24px 56px; }
+  section { margin-top: 48px; }
+  h2 { font-size: 1.6rem; margin-bottom: 20px; }
+  h2::after {
+    content: "";
+    display: block;
+    width: 56px; height: 5px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .meta { color: var(--muted); font-size: .95rem; margin-top: 2px; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .project { border-top: 6px solid var(--blue); }
+  .project.second { border-top-color: var(--teal); }
+  .project h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .chips li {
+    margin: 0;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 500;
+    background: #e8efff;
+    color: #1d4fd1;
+  }
+  .second .chips li { background: #dcf6f3; color: #0b7a70; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 34px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 9px; top: 8px; bottom: 8px;
+    width: 3px;
+    background: linear-gradient(var(--amber), var(--blue), var(--teal));
+    border-radius: 2px;
+  }
+  .job { position: relative; margin-bottom: 18px; }
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -34px; top: 26px;
+    width: 21px; height: 21px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 4px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--amber);
+  }
+  .job.hopn::before { background: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+  .job.tcs::before { background: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
+  .job h3 { font-size: 1.1rem; }
+
+  /* Skills */
+  .skills { display: grid; gap: 16px; }
+  .skill-row { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: start; }
+  .skill-row h3 { font-size: 1rem; padding-top: 4px; }
+  .skill-row .chips { margin: 0; }
+  .skill-row.ai .chips li { background: #e8efff; color: #1d4fd1; }
+  .skill-row.code .chips li { background: #dcf6f3; color: #0b7a70; }
+  .skill-row.tools .chips li { background: #fff1d1; color: #8a5a00; }
+
+  /* Education etc. */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid3 .panel h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .grid3 .panel:nth-child(1) { border-top: 6px solid var(--blue); }
+  .grid3 .panel:nth-child(2) { border-top: 6px solid var(--amber); }
+  .grid3 .panel:nth-child(3) { border-top: 6px solid var(--teal); }
+  .grid3 ul { list-style: none; padding: 0; }
+
+
+
+  .certs li { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .cert-badge { width: 52px; height: auto; display: block; }
+  .badge-link { flex: none; display: block; border-radius: 8px; transition: transform .15s ease; }
+  .badge-link:hover { transform: scale(1.06); }
+  .badge-link:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+  footer {
+    background: var(--navy);
+    color: #b9c6ec;
+    text-align: center;
+    padding: 28px 24px;
+    font-size: .95rem;
+  }
+  footer a { color: var(--amber); }
+
+  @media (max-width: 820px) {
+    .hero-inner { grid-template-columns: 1fr; padding-top: 48px; }
+    .hero-side { order: -1; max-width: 280px; margin: 0 18px 18px 0; }
+    .projects, .grid3 { grid-template-columns: 1fr; }
+    .skill-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .btn:hover, .badge-link:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Uday Maduri</h1>
+      <p class="role">AI Engineer | M.Sc. Industrial Artificial Intelligence</p>
+      <p class="lead">I have 3+ years of experience as a data analyst and now build AI systems: agentic workflows, RAG assistants and FastAPI backends. I am interested in digital innovation for the energy transition.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:udaymaduri09@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/udaymaduri">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/udaymaduri">GitHub</a>
+      </div>
+      <ul class="facts">
+        <li><strong>3+ years</strong> in data analytics</li>
+        <li><strong>Volkswagen</strong> intern, agentic AI</li>
+        <li>Based in <strong>Wolfsburg</strong></li>
+      </ul>
+    </div>
+    <div class="hero-side">
+      <div class="photo-wrap">
+        <img src="profile.jpg" alt="Portrait of Uday Maduri" width="640" height="800">
+      </div>
+      <div class="hero-badges" aria-label="Certifications">
+        <a class="badge-link" href="https://learn.microsoft.com/api/credentials/share/en-us/MaduriUday-0739/5B844A8EFB06F6B4?sharingId=9EB71DDECBF24989" target="_blank" rel="noopener" title="Verify on Microsoft Learn"><img src="azure-ai-engineer.png" alt="Microsoft Certified Azure AI Engineer Associate badge" width="86" height="89"></a>
+        <a class="badge-link" href="https://www.credly.com/badges/fec08534-ac92-4d93-a5e3-b89adf88ed1d/public_url" target="_blank" rel="noopener" title="Verify on Credly"><img src="aws-ai-practitioner.png" alt="AWS Certified AI Practitioner badge" width="86" height="98"></a>
+        <a class="badge-link" href="https://www.credly.com/badges/d8385ecc-67d5-4cd7-bfd7-c63ed9e02cc4/public_url" target="_blank" rel="noopener" title="Verify on Credly"><img src="aws-ml-engineer.png" alt="AWS Certified Machine Learning Engineer Associate badge" width="86" height="98"></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <article class="panel project">
+        <h3>PV Energy Forecasting &amp; Anomaly Detection</h3>
+        <ul class="chips"><li>Python</li><li>Random Forest</li><li>XGBoost</li></ul>
+        <p>A 15-minute time-series pipeline that combines smart-meter readings, PV generation and weather data. It handles resampling, missing values and timestamp alignment.</p>
+        <ul>
+          <li>Trained forecasting models and compared them against baselines.</li>
+          <li>Used feature importance to explain which inputs drive the forecast.</li>
+          <li>Added residual-based anomaly detection and plausibility checks to find data-quality issues.</li>
+        </ul>
+        <!-- Add your link, then remove the comment markers:
+        <p style="margin-top:14px"><a href="https://github.com/udaymaduri/REPO-NAME">View on GitHub</a></p>
+        -->
+      </article>
+
+      <article class="panel project second">
+        <h3>RAG Knowledge Assistant</h3>
+        <ul class="chips"><li>n8n</li><li>OpenAI</li><li>Supabase</li><li>PostgreSQL</li><li>pgvector</li></ul>
+        <p>An internal IT-support assistant that finds relevant company-policy passages and answers from them.</p>
+        <ul>
+          <li>PDF ingestion and retrieval: chunking, embeddings, vector indexing and semantic search.</li>
+          <li>Source-grounded answers with mandatory citations, refusal handling and prompt controls.</li>
+          <li>Designed with EU AI Act requirements in mind.</li>
+        </ul>
+        <!-- Add your link, then remove the comment markers:
+        <p style="margin-top:14px"><a href="https://github.com/udaymaduri/REPO-NAME">View on GitHub</a></p>
+        -->
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <article class="panel job">
+        <h3>Intern, Generative AI &amp; Agentic AI, Power Electronics</h3>
+        <p class="meta">Volkswagen, Germany | Sep 2026 to present</p>
+        <ul>
+          <li>Developing agentic AI workflows to support electromagnetic compatibility (EMC) engineering in power electronics.</li>
+          <li>Building an internal multi-agent tool for patent and state-of-the-art searches.</li>
+        </ul>
+      </article>
+
+      <article class="panel job hopn">
+        <h3>AI Engineer Intern</h3>
+        <p class="meta">HOPn UG, Germany | Mar 2026 to Aug 2026</p>
+        <ul>
+          <li>Built back-end APIs with FastAPI for AI-driven workflows in the AIPASS platform.</li>
+          <li>Designed and managed PostgreSQL data models.</li>
+          <li>Worked on system design for production-oriented AI applications.</li>
+        </ul>
+      </article>
+
+      <article class="panel job tcs">
+        <h3>Data Analyst</h3>
+        <p class="meta">Tata Consultancy Services, India | May 2022 to Sep 2025</p>
+        <ul>
+          <li>Analyzed large operational and business datasets with Python and SQL.</li>
+          <li>Automated SQL and Power BI reporting, reducing manual reporting effort by 60%.</li>
+          <li>Built interactive KPI dashboards for management reporting.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="panel skills">
+      <div class="skill-row ai">
+        <h3>AI and data</h3>
+        <ul class="chips"><li>Generative AI</li><li>Agentic AI workflows</li><li>RAG</li><li>Machine learning</li><li>Anomaly detection</li><li>Data validation</li></ul>
+      </div>
+      <div class="skill-row code">
+        <h3>Programming and backend</h3>
+        <ul class="chips"><li>Python</li><li>Pandas</li><li>NumPy</li><li>scikit-learn</li><li>SQL</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+      </div>
+      <div class="skill-row tools">
+        <h3>Tools and reporting</h3>
+        <ul class="chips"><li>Power BI</li><li>Excel (advanced, macros)</li><li>Git and GitHub</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <h2>Education, certifications and languages</h2>
+    <div class="grid3">
+
+      <div class="panel">
+        <h3>Education</h3>
+        <p><strong>M.Sc. Industrial Artificial Intelligence</strong><br>Hochschule Albstadt-Sigmaringen, Germany<br><span class="meta">Sep 2025 to present, current grade 1.7</span></p>
+        <p><strong>B.Tech. Electrical and Electronics Engineering</strong><br>Jawaharlal Nehru Technological University, India<br><span class="meta">2018 to 2021, grade 1.4</span></p>
+      </div>
+
+      <div class="panel">
+        <h3>Certifications</h3>
+        <ul class="certs">
+          <li>
+            <a class="badge-link" href="https://learn.microsoft.com/api/credentials/share/en-us/MaduriUday-0739/5B844A8EFB06F6B4?sharingId=9EB71DDECBF24989" target="_blank" rel="noopener" title="Verify on Microsoft Learn"><img class="cert-badge" src="azure-ai-engineer.png" alt="Microsoft Certified Azure AI Engineer Associate badge" width="52" height="54"></a>
+            <span><strong>Microsoft Certified: Azure AI Engineer Associate</strong><br><span class="meta">Microsoft</span></span>
+          </li>
+          <li>
+            <a class="badge-link" href="https://www.credly.com/badges/fec08534-ac92-4d93-a5e3-b89adf88ed1d/public_url" target="_blank" rel="noopener" title="Verify on Credly"><img class="cert-badge" src="aws-ai-practitioner.png" alt="AWS Certified AI Practitioner badge" width="52" height="59"></a>
+            <span><strong>AWS Certified AI Practitioner</strong><br><span class="meta">Amazon Web Services</span></span>
+          </li>
+          <li>
+            <a class="badge-link" href="https://www.credly.com/badges/d8385ecc-67d5-4cd7-bfd7-c63ed9e02cc4/public_url" target="_blank" rel="noopener" title="Verify on Credly"><img class="cert-badge" src="aws-ml-engineer.png" alt="AWS Certified Machine Learning Engineer Associate badge" width="52" height="60"></a>
+            <span><strong>AWS Certified ML Engineer Associate</strong><br><span class="meta">Amazon Web Services</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Languages</h3>
+        <ul>
+          <li>English: C1</li>
+          <li>German: A2, working towards B1</li>
+          <li>Telugu: native</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Uday Maduri, Wolfsburg, Germany |
+  <a href="mailto:udaymaduri09@gmail.com">udaymaduri09@gmail.com</a>
+</footer>
+
+</body>
+</html>
